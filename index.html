@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Belter</title>
+<meta name="claude:search" content="Belter is a karaoke singing game for one or two players. Pick a song, sing into the microphone and score points for hitting the right pitch, solo, passing the mic or in a head to head duel. Bright cartoon look with a singing hairbrush and a wooden spoon. Also known as a sing-along, pitch game, party game or karaoke contest.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#23122b;--cream:#fff4d6;--red:#ff5a3c;--teal:#2fd0c0;--gold:#ffd55c;--p:var(--red)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--cream);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo,.big{font-family:Chango,Figtree,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button,.btn{min-height:46px;padding:9px 20px;border:0;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.07)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.go{background:var(--gold);font-size:22px;font-weight:900;padding:12px 38px}
+.quiet{background:var(--ink);color:var(--cream)}
+.scene{position:fixed;inset:0;z-index:-1}.scene svg{width:100%;height:100%;display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.screen{min-height:100dvh;display:flex;flex-direction:column}
+
+#home header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 24px}
+.logo{font-size:34px;color:var(--gold);background:var(--ink);padding:6px 22px 9px;border-radius:999px}
+.logo+*{margin-left:auto}
+#home header{--claude-background:#23122b;--claude-color:#fff4d6}
+.pick{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;max-width:1240px;width:100%;margin:auto;padding:0 24px}
+.sleeve{background:var(--ink);border-radius:34px;padding:30px 32px;align-self:center}
+.sleeve h1{font-size:clamp(36px,5.6vw,68px)}
+.sleeve p{margin:10px 0 0}.facts{color:var(--gold);font-weight:700}
+.seg{display:flex;background:#43274f;border-radius:999px;padding:4px;width:fit-content;max-width:100%}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;padding:9px 18px;border-radius:999px;font-weight:700;font-size:16px;white-space:nowrap}
+.seg input:checked+span{background:var(--cream);color:var(--ink)}.seg input:focus-visible+span{outline:4px solid #fff}
+.sets{margin:20px 0 22px;display:grid;gap:12px}
+.cast{display:flex;justify-content:center;align-items:end;height:min(54vh,470px);align-self:end}
+.cast svg{height:100%;width:auto}.cast span{height:100%}.cast span:first-child{transform:rotate(-7deg)}.cast span:last-child{transform:rotate(8deg) scale(.92);transform-origin:bottom}
+.rack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:16px 24px 22px;background:var(--ink)}
+.rack button{flex:1 0 190px;max-width:260px;height:112px;border-radius:20px;padding:0;position:relative;overflow:hidden;scroll-snap-align:start;scroll-margin:24px;text-align:left}
+.rack svg{position:absolute;inset:0;width:100%;height:100%}
+.rack b{position:absolute;left:8px;right:8px;bottom:8px;background:var(--ink);color:var(--cream);border-radius:13px;padding:5px 12px;font-size:16px;line-height:1.2}
+.rack [aria-pressed=true]{outline:5px solid var(--gold);outline-offset:-1px}.rack [aria-pressed=true] b{background:var(--gold);color:var(--ink)}
+
+dialog{border:0;border-radius:30px;background:var(--cream);color:var(--ink);padding:28px;width:min(660px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:#23122bcc}
+dialog h2{font-size:32px}dialog p{margin:8px 0}
+.mics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.mic{background:var(--p);border-radius:22px;padding:16px;color:var(--ink);display:grid;gap:10px;align-content:start}
+.mic.p1,.p1{--p:var(--teal)}
+label.f+label.f{margin-top:10px}dialog a{color:#a52a15;font-weight:700}
+label.f{display:block;font-weight:700;font-size:15px}
+.f input,.f select{min-height:46px;border:3px solid var(--ink);border-radius:13px;background:#fff;color:var(--ink);padding:6px 12px;font-size:16px;font-weight:500;width:100%}
+.meter{height:20px;background:var(--ink);border-radius:10px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--gold)}
+.heard{font-weight:700;min-height:25px}
+.check{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}.check input{width:24px;height:24px;accent-color:#c93a24}
+input[type=range]{accent-color:#c93a24;width:100%;min-height:36px}
+.note{background:#ffd9a0;border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:700}
+dialog .go{background:var(--red)}dialog .btn2{background:var(--ink);color:var(--cream)}
+
+#stage{height:100dvh;min-height:420px;gap:10px;padding:12px 16px 16px;touch-action:none;user-select:none;-webkit-user-select:none}
+.bar{display:flex;gap:10px;align-items:stretch}
+.score{background:var(--p);color:var(--ink);border-radius:20px;padding:7px 20px;min-width:150px;line-height:1.15;font-weight:700}
+.score .big{font-size:30px;display:block;font-variant-numeric:tabular-nums}
+.bar .mid{flex:1;align-self:center;height:14px;background:var(--ink);border-radius:9px;overflow:hidden}.mid i{display:block;height:100%;background:var(--gold);width:0}
+#field{flex:1;min-height:0;display:flex;gap:10px}#laneBox{flex:1;position:relative}#tube{flex:0 0 42%;border-radius:12px;overflow:hidden;background:#000;min-width:200px;min-height:200px}#tube iframe{width:100%;height:100%;display:block;border:0}
+.free #tube{flex-basis:68%}.free .words{display:none}#tubeBar{background:var(--ink);border-radius:20px;padding:8px 16px}
+#lane{width:100%;height:100%;display:block;border-radius:28px;background:#23122be0}
+.words{background:var(--ink);border-radius:28px;padding:14px 24px 16px;text-align:center;min-height:142px}
+.who{font-weight:900;color:var(--p);line-height:1.2}
+.now{font-weight:900;font-size:clamp(25px,4.3vw,50px);line-height:1.15;min-height:1.15em}
+.now span{white-space:pre-wrap;color:transparent;background:linear-gradient(90deg,var(--p) calc(var(--k,0)*100%),#fff 0) no-repeat;-webkit-background-clip:text;background-clip:text}
+.next{font-size:clamp(17px,2.2vw,25px);opacity:.75;min-height:1.4em}
+#cue{position:absolute;left:0;right:0;top:14px;text-align:center;pointer-events:none;font-size:clamp(34px,5vw,60px);color:var(--gold);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill}
+
+#end{align-items:center;justify-content:center;padding:24px}
+.card{background:var(--ink);border-radius:36px;padding:30px;width:min(980px,100%)}
+.card h1{font-size:clamp(32px,5vw,56px)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:22px 0}
+.res>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 18px;align-items:end;background:var(--p);color:var(--ink);border-radius:26px;padding:18px 20px 18px 14px}
+.res svg{width:92px;height:auto;grid-row:1/4}.res .big{font-size:46px}.res p{margin:2px 0;font-weight:700}
+.bars{display:flex;align-items:end;gap:4px;height:74px;margin-top:8px}.bars i{flex:1;background:var(--ink);border-radius:5px 5px 0 0;min-height:4px}
+audio{width:100%;margin:4px 0 16px}
+@media(max-width:760px){
+ #field{flex-direction:column}#tube,.free #tube{flex:0 0 auto;width:100%;aspect-ratio:16/9;max-height:45dvh}.logo+*{margin-left:0}#ytBtn{padding:9px 14px;font-size:15px}
+ .pick{grid-template-columns:1fr;padding:0 14px;align-content:end}.cast{height:min(25vh,210px);order:-1}.sleeve{padding:22px 20px;border-radius:28px}
+ #home header{padding:12px 14px}.logo{font-size:24px;padding:6px 16px 8px}#addBtn{padding:9px 14px;font-size:15px}.seg span{padding:9px 13px}.rack{padding:14px}.rack button{flex-basis:165px;height:96px}
+ .score{min-width:0;padding:6px 13px;font-size:14px}.score .big{font-size:22px}.bar .mid{min-width:20px}.words{padding:12px 14px;min-height:150px}
+}
+@media(max-height:560px){.words{min-height:0;padding:8px 20px}.cast{height:46vh}.next{line-height:1.2}}
+@media(prefers-reduced-motion:no-preference){.cast span{animation:sway 2.4s ease-in-out infinite alternate}.cast span:last-child{animation-name:sway2}
+@keyframes sway{to{transform:rotate(3deg)}}@keyframes sway2{to{transform:rotate(-3deg) scale(.92)}}}
+</style></head><body>
+<div class="scene" id="scene"></div>
+
+<main id="home" class="screen">
+ <header><div class="logo">Belter</div><button class="quiet" id="ytBtn">Add from YouTube</button><button class="quiet" id="addBtn">Add your own song</button><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></header>
+ <section class="pick">
+  <div class="sleeve">
+   <h1 id="title"></h1><p id="by"></p><p class="facts" id="facts"></p>
+   <div class="sets">
+    <div class="seg" role="radiogroup" aria-label="Players" id="modes"></div>
+    <div class="seg" role="radiogroup" aria-label="Difficulty" id="levels"></div>
+   </div>
+   <div class="row"><button class="go" id="sing">Sing</button><button id="preview">Preview</button><button id="demo">Watch a demo</button><button id="forget" hidden>Remove song</button></div>
+  </div>
+  <div class="cast" id="cast"></div>
+ </section>
+ <nav class="rack" id="rack" aria-label="Songs"></nav>
+</main>
+
+<section id="stage" class="screen" hidden>
+ <div class="bar"><div class="score p0" id="s0"></div><div class="mid"><i id="prog"></i></div><div class="score p1" id="s1"></div><button id="pause">Pause</button></div>
+ <div id="field"><div id="tube" hidden></div><div id="laneBox"><canvas id="lane" aria-label="Notes to sing"></canvas><div id="cue" class="big" aria-live="polite"></div></div></div>
+ <div id="tubeBar" class="row" hidden><span id="tubeMsg" role="status"></span><span id="nudge" class="row"><button id="early">Words earlier</button><button id="late">Words later</button><span id="nudgeOut"></span></span></div>
+ <div class="words" id="words"><div class="who" id="who"></div><div class="now" id="now"></div><div class="next" id="next"></div></div>
+</section>
+
+<section id="end" class="screen" hidden><div class="card">
+ <h1 id="verdict"></h1><div class="res" id="res"></div>
+ <div id="tape" hidden><p>Hear yourself back</p><audio id="play" controls></audio></div>
+ <div class="row"><button class="go" id="again">Sing it again</button><button id="home2">Pick another song</button></div>
+</div></section>
+
+<dialog id="check"><h2>Sound check</h2><p id="checkMsg"></p><div class="mics" id="mics"></div>
+ <label class="check"><input type="checkbox" id="phones"> We're wearing headphones</label>
+ <label class="f">Guide melody <input type="range" id="guide" min="0" max="1" step=".05"></label>
+ <label class="f">Mic delay: <span id="delayOut"></span><input type="range" id="delay" min="0" max="300" step="10"></label>
+ <p id="tip"></p>
+ <div class="row"><button class="go" id="start">Start song</button><button class="btn2" id="cancel">Back</button></div></dialog>
+
+<dialog id="paused"><h2>Paused</h2><p>The song waits right where you left it.</p><div class="row"><button class="go" id="resume">Carry on</button><button class="btn2" id="restart">Start again</button><button class="btn2" id="quit">Quit song</button></div></dialog>
+
+<dialog id="add"><h2>Add your own song</h2><p>Belter reads karaoke charts in the UltraStar .txt format. Choose a chart and the matching audio file. Both stay on this device and are gone when you close the page.</p>
+ <div class="mics"><label class="f">Chart (.txt) <input type="file" id="fTxt" accept=".txt,text/plain"></label><label class="f">Audio (mp3, ogg, wav, m4a) <input type="file" id="fAud" accept="audio/*"></label></div>
+ <p class="note" id="addErr" role="alert" hidden></p><div class="row"><button class="go" id="addGo">Add song</button><button class="btn2" id="addNo">Back</button></div></dialog>
+
+<dialog id="yt"><h2>Add from YouTube</h2><p>Find a karaoke video, copy its link and paste it here. It plays in YouTube's own player. <a href="https://www.youtube.com/results?search_query=karaoke" target="_blank" rel="noopener">Look for karaoke videos</a></p>
+ <label class="f">Video link <input id="ytUrl" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v="></label>
+ <label class="f">Song name (optional) <input id="ytName" maxlength="60" autocomplete="off"></label>
+ <label class="f">Chart, UltraStar .txt (optional) <input type="file" id="ytTxt" accept=".txt,text/plain"></label>
+ <p>With a chart you're scored note by note. Without one you read the words from the video and are scored on staying in tune and holding steady notes.</p>
+ <p class="note" id="ytErr" role="alert" hidden></p><div class="row"><button class="go" id="ytGo">Add song</button><button class="btn2" id="ytNo">Back</button></div></dialog>
+
+<script src="songs.js"></script><script src="art.js"></script><script src="audio.js"></script><script src="tube.js"></script><script src="app.js"></script>
+</body></html>
